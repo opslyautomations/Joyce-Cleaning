@@ -1,0 +1,25 @@
+# Joyce Cleaning
+> Family-owned residential and commercial cleaning company serving Marysville, WA and Snohomish County — house, deep, move-in/out, recurring, commercial, and Airbnb/short-term-rental cleaning. Licensed, insured, background-checked, eco-friendly.
+
+## Contact
+- Phone: (425) 748-8019
+- Email: Info@joycecleaningco.com
+- Hours: By appointment; responds within 24 hours
+- Website: https://joycecleaningco.com
+
+## Services
+- House Cleaning (/services/house-cleaning): Reliable room-by-room home cleaning on your schedule.
+- Deep Cleaning (/services/deep-cleaning): Top-to-bottom reset — baseboards, grout, buildup, inside appliances.
+- Move-In / Move-Out Cleaning (/services/move-in-out-cleaning): Empty-home deep clean to help protect your deposit.
+- Recurring Cleaning (/services/recurring-cleaning): Weekly, biweekly, or monthly upkeep with the same team.
+- Commercial Cleaning (/services/commercial-cleaning): After-hours janitorial for offices, retail, and clinics.
+- Airbnb / Short-Term Rental Cleaning (/services/airbnb-turnover-cleaning): Guest-ready turnovers on your calendar.
+
+## Service Areas
+- Marysville (/areas/marysville), Everett (/areas/everett), Snohomish (/areas/snohomish), Monroe (/areas/monroe), Lake Stevens (/areas/lake-stevens), Arlington (/areas/arlington), Stanwood (/areas/stanwood), Granite Falls (/areas/granite-falls), Mukilteo (/areas/mukilteo), Lynnwood (/areas/lynnwood), Bothell (/areas/bothell)
+
+## Company
+- About (/about): Family-owned, reliability-first cleaning company.
+- Reviews (/reviews): What Snohomish County clients say.
+- Specials (/specials): Current offers.
+- Contact (/contact): Free estimate.

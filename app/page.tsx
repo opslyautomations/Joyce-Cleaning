@@ -1,65 +1,147 @@
-import Image from "next/image";
+import Link from "next/link";
+import type { Metadata } from "next";
+import GHLForm from "@/components/GHLForm";
+import TrustBar from "@/components/TrustBar";
+import ServicesGrid from "@/components/ServicesGrid";
+import ServiceAreasGrid from "@/components/ServiceAreasGrid";
+import ReviewCard from "@/components/ReviewCard";
+import CTASection from "@/components/CTASection";
+import JsonLd from "@/components/JsonLd";
+import { business } from "@/lib/business";
+import { reviews } from "@/lib/reviews";
+import { localBusinessJsonLd } from "@/lib/jsonld";
+
+export const metadata: Metadata = {
+  title: { absolute: "House Cleaning in Marysville, WA | Joyce Cleaning" },
+  description:
+    "Trusted house, deep, move-out & commercial cleaning in Marysville, WA and Snohomish County. Licensed, insured, background-checked. Get a free estimate today.",
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      <JsonLd data={localBusinessJsonLd({ path: "/" })} />
+
+      <section className="bg-offwhite">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-24">
+          <div>
+            <h1 className="font-heading text-4xl font-bold leading-tight text-charcoal sm:text-5xl">
+              Your Home Deserves Professional Cleaning You Can Trust
+            </h1>
+            <p className="mt-5 text-lg leading-relaxed text-slate">
+              Trusted by homeowners across Marysville, WA and surrounding Snohomish County
+              communities. Meticulous cleaning, reliable teams, zero headaches.
+            </p>
+            <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+              <Link
+                href="/contact"
+                className="rounded-full bg-sage px-8 py-3.5 text-center text-sm font-semibold text-charcoal transition hover:brightness-95"
+              >
+                Get Free Estimate
+              </Link>
+              <a
+                href={`tel:${business.phoneRaw}`}
+                className="rounded-full border border-charcoal/20 px-8 py-3.5 text-center text-sm font-semibold text-charcoal transition hover:bg-white"
+              >
+                Call {business.phone}
+              </a>
+            </div>
+          </div>
+          <div>
+            <GHLForm />
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <TrustBar />
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <h2 className="text-center font-heading text-3xl font-bold text-charcoal">
+          Cleaning Solutions That Fit Your Life
+        </h2>
+        <div className="mt-10">
+          <ServicesGrid />
+        </div>
+      </section>
+
+      <section className="bg-offwhite">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+          <h2 className="text-center font-heading text-3xl font-bold text-charcoal">
+            Why Joyce Cleaning
+          </h2>
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              "Licensed & Insured",
+              "Background-Checked Teams",
+              "Eco-Friendly Products",
+              "Satisfaction Guaranteed",
+            ].map((item) => (
+              <div key={item} className="rounded-2xl bg-white p-6 text-center shadow-sm">
+                <p className="font-heading text-base font-semibold text-charcoal">{item}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-slate">
+            <span className="font-semibold text-charcoal">100% Satisfaction Rate</span> — across
+            every job we&apos;ve completed. If we ever miss something, we come back and re-clean it
+            free.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <h2 className="text-center font-heading text-3xl font-bold text-charcoal">
+          Proudly Serving Snohomish County
+        </h2>
+        <div className="mt-10">
+          <ServiceAreasGrid />
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="bg-offwhite">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+          <h2 className="text-center font-heading text-3xl font-bold text-charcoal">
+            What Our Clients Say
+          </h2>
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
+            {reviews.slice(0, 3).map((r) => (
+              <ReviewCard key={r.name + r.city} {...r} />
+            ))}
+          </div>
+          <div className="mt-8 text-center">
+            <Link
+              href="/reviews"
+              className="text-sm font-semibold text-charcoal underline decoration-sage decoration-2 underline-offset-4 hover:text-slate"
+            >
+              Read All Reviews
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="rounded-2xl bg-sage px-6 py-8 text-center sm:px-12">
+          <p className="font-heading text-xl font-bold text-charcoal">
+            New clients get a complimentary deep-clean upgrade on their first visit.
+          </p>
+          <Link
+            href="/specials"
+            className="mt-4 inline-block text-sm font-semibold text-charcoal underline decoration-charcoal/40 decoration-2 underline-offset-4"
+          >
+            See Current Specials
+          </Link>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <CTASection
+          heading="Ready for a Cleaner, Healthier Home?"
+          body="Request a free estimate and hear back within 24 hours."
+        />
+      </section>
+    </>
   );
 }
