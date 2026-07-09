@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import GHLForm from "@/components/GHLForm";
 import TrustBar from "@/components/TrustBar";
@@ -23,13 +24,23 @@ export default function Home() {
     <>
       <JsonLd data={localBusinessJsonLd({ path: "/" })} />
 
-      <section className="bg-offwhite">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-24">
+      <section className="relative isolate overflow-hidden">
+        <Image
+          src="/pexels-artbovich-6957083.webp"
+          alt=""
+          fill
+          preload
+          sizes="100vw"
+          quality={90}
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-charcoal/55" />
+        <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-24">
           <div>
-            <h1 className="font-heading text-4xl font-bold leading-tight text-charcoal sm:text-5xl">
+            <h1 className="font-heading text-4xl font-bold leading-tight text-white sm:text-5xl">
               Your Home Deserves Professional Cleaning You Can Trust
             </h1>
-            <p className="mt-5 text-lg leading-relaxed text-slate">
+            <p className="mt-5 text-lg leading-relaxed text-white/90">
               Trusted by homeowners across Marysville, WA and surrounding Snohomish County
               communities. Meticulous cleaning, reliable teams, zero headaches.
             </p>
@@ -42,7 +53,7 @@ export default function Home() {
               </Link>
               <a
                 href={`tel:${business.phoneRaw}`}
-                className="rounded-full border border-charcoal/20 px-8 py-3.5 text-center text-sm font-semibold text-charcoal transition hover:bg-white"
+                className="rounded-full border border-white/40 px-8 py-3.5 text-center text-sm font-semibold text-white transition hover:bg-white/10"
               >
                 Call {business.phone}
               </a>
