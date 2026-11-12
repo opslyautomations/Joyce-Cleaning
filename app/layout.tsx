@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/jsonld";
 import { business } from "@/lib/business";
+import { GOOGLE_ADS_ID, GOOGLE_TAG_ID } from "@/lib/tracking";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -53,11 +54,27 @@ export default function RootLayout({
       lang="en"
       className={`${dmSans.variable} ${inter.variable} h-full antialiased`}
     >
+      <head>
+        {/* Google tag (gtag.js) bootstrap — defines gtag() before hydration */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GOOGLE_TAG_ID}');
+gtag('config', '${GOOGLE_ADS_ID}');`,
+          }}
+        />
+      </head>
       <body className="flex min-h-full flex-col">
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_TAG_ID}`}
+          strategy="afterInteractive"
+        />
         <Script
           src="https://api.opslyautomations.com/js/form_embed.js"
           strategy="lazyOnload"
